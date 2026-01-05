@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossiers Administratifs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">Gestion Scolaire</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/eleves">Élèves</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/filieres">Filières</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/cours">Cours</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/dossiers">Dossiers</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Dossiers Administratifs</h2>
+        <a href="/" class="btn btn-secondary">Retour</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID Dossier</th>
+                        <th>N° Inscription</th>
+                        <th>Date de Création</th>
+                        <th>Élève</th>
+                        <th>Filière</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${dossiers.empty}">
+                        <td colspan="6" class="text-center text-muted">Aucun dossier administratif</td>
+                    </tr>
+                    <tr th:each="dossier : ${dossiers}">
+                        <td th:text="${dossier.id}">1</td>
+                        <td>
+                                    <span class="badge bg-dark font-monospace"
+                                          th:text="${dossier.numeroInscription}">
+                                        INFO-2025-1
+                                    </span>
+                        </td>
+                        <td th:text="${#temporals.format(dossier.dateCreation, 'dd/MM/yyyy')}">
+                            05/01/2025
+                        </td>
+                        <td th:text="${dossier.eleve.prenom + ' ' + dossier.eleve.nom}">
+                            Ahmed Alami
+                        </td>
+                        <td>
+                                    <span th:if="${dossier.eleve.filiere != null}"
+                                          class="badge bg-info"
+                                          th:text="${dossier.eleve.filiere.nom}">
+                                        Informatique
+                                    </span>
+                            <span th:if="${dossier.eleve.filiere == null}"
+                                  class="badge bg-secondary">
+                                        Non affecté
+                                    </span>
+                        </td>
+                        <td>
+                            <a th:href="@{/eleves/{id}(id=${dossier.eleve.id})}"
+                               class="btn btn-sm btn-info text-white">
+                                Voir Élève
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <strong>ℹ️ Information :</strong> Les dossiers administratifs sont créés automatiquement lors de l'ajout d'un élève.
+        Le numéro d'inscription suit le format : <code>CODE_FILIERE-ANNEE-ID_ELEVE</code>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
